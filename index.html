@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational ERP System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduERP</span>
+            </div>
+            <div class="nav-menu">
+                <div class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                <div class="nav-item user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Profile" class="profile-img">
+                    <div class="user-info">
+                        <span class="user-name" id="userName">Dr. John Smith</span>
+                        <span class="user-role" id="userRole">Faculty</span>
+                    </div>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-menu">
+            <div class="menu-item active" data-module="dashboard">
+                <i class="fas fa-tachometer-alt"></i>
+                <span>Dashboard</span>
+            </div>
+            <div class="menu-section">
+                <h3>Academic Management</h3>
+                <div class="menu-item" data-module="students">
+                    <i class="fas fa-user-graduate"></i>
+                    <span>Students</span>
+                </div>
+                <div class="menu-item" data-module="faculty">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <span>Faculty</span>
+                </div>
+                <div class="menu-item" data-module="courses">
+                    <i class="fas fa-book"></i>
+                    <span>Courses</span>
+                </div>
+                <div class="menu-item" data-module="subjects">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Subjects</span>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Administration</h3>
+                <div class="menu-item" data-module="departments">
+                    <i class="fas fa-building"></i>
+                    <span>Departments</span>
+                </div>
+                <div class="menu-item" data-module="attendance">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Attendance</span>
+                </div>
+                <div class="menu-item" data-module="examinations">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Examinations</span>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Facilities</h3>
+                <div class="menu-item" data-module="hostel">
+                    <i class="fas fa-bed"></i>
+                    <span>Hostel Management</span>
+                </div>
+                <div class="menu-item" data-module="library">
+                    <i class="fas fa-book-open"></i>
+                    <span>Library</span>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Financial</h3>
+                <div class="menu-item" data-module="finance">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>Finance</span>
+                </div>
+                <div class="menu-item" data-module="payroll">
+                    <i class="fas fa-money-check-alt"></i>
+                    <span>Payroll</span>
+                </div>
+            </div>
+            <div class="menu-section">
+                <h3>Communication</h3>
+                <div class="menu-item" data-module="notifications">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-header">
+            <h1>Dashboard Overview</h1>
+            <div class="breadcrumb">
+                <span>Home</span>
+                <i class="fas fa-chevron-right"></i>
+                <span>Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Role-based Dashboard Content -->
+        <div class="dashboard-content">
+            <!-- Quick Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalStudents">1,250</h3>
+                        <p>Total Students</p>
+                        <span class="stat-change positive">+5.2%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalFaculty">85</h3>
+                        <p>Faculty Members</p>
+                        <span class="stat-change positive">+2.1%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalDepartments">12</h3>
+                        <p>Departments</p>
+                        <span class="stat-change neutral">0%</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCourses">45</h3>
+                        <p>Active Courses</p>
+                        <span class="stat-change positive">+3.7%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Widgets -->
+            <div class="widgets-grid">
+                <!-- Recent Activities -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Recent Activities</h3>
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p>New student enrolled in Computer Science</p>
+                                <span class="activity-time">2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p>Attendance marked for Mathematics class</p>
+                                <span class="activity-time">4 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="activity-details">
+                                <p>Exam results published for Semester 3</p>
+                                <span class="activity-time">1 day ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Quick Actions</h3>
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="openModal('addStudent')">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Add Student</span>
+                            </button>
+                            <button class="action-btn" onclick="openModal('markAttendance')">
+                                <i class="fas fa-calendar-check"></i>
+                                <span>Mark Attendance</span>
+                            </button>
+                            <button class="action-btn" onclick="openModal('sendNotification')">
+                                <i class="fas fa-bell"></i>
+                                <span>Send Notification</span>
+                            </button>
+                            <button class="action-btn" onclick="openModal('generateReport')">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>Generate Report</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Attendance Overview -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Attendance Overview</h3>
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="attendance-chart">
+                            <div class="chart-circle">
+                                <div class="circle-progress" data-percentage="85">
+                                    <span class="percentage">85%</span>
+                                </div>
+                            </div>
+                            <div class="attendance-stats">
+                                <div class="stat-item">
+                                    <span class="stat-label">Present</span>
+                                    <span class="stat-value">1,062</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Absent</span>
+                                    <span class="stat-value">188</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Summary -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Financial Summary</h3>
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="financial-summary">
+                            <div class="financial-item">
+                                <span class="financial-label">Total Revenue</span>
+                                <span class="financial-value positive">₹2,45,000</span>
+                            </div>
+                            <div class="financial-item">
+                                <span class="financial-label">Pending Fees</span>
+                                <span class="financial-value warning">₹15,000</span>
+                            </div>
+                            <div class="financial-item">
+                                <span class="financial-label">Payroll Due</span>
+                                <span class="financial-value">₹1,20,000</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Upcoming Events</h3>
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="events-list">
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">15</span>
+                                    <span class="month">Dec</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Mid-term Examinations</h4>
+                                    <p>Computer Science Department</p>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">20</span>
+                                    <span class="month">Dec</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Faculty Meeting</h4>
+                                    <p>All Departments</p>
+                                </div>
+                            </div>
+                            <div class="event-item">
+                                <div class="event-date">
+                                    <span class="day">25</span>
+                                    <span class="month">Dec</span>
+                                </div>
+                                <div class="event-details">
+                                    <h4>Holiday - Christmas</h4>
+                                    <p>Institute Holiday</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Library Status -->
+                <div class="widget">
+                    <div class="widget-header">
+                        <h3>Library Status</h3>
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="widget-content">
+                        <div class="library-stats">
+                            <div class="library-item">
+                                <span class="library-label">Total Books</span>
+                                <span class="library-value">15,000</span>
+                            </div>
+                            <div class="library-item">
+                                <span class="library-label">Available</span>
+                                <span class="library-value">12,500</span>
+                            </div>
+                            <div class="library-item">
+                                <span class="library-label">Issued</span>
+                                <span class="library-value">2,500</span>
+                            </div>
+                            <div class="library-item">
+                                <span class="library-label">Overdue</span>
+                                <span class="library-value warning">45</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Role Selection Modal -->
+    <div id="roleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Your Role</h2>
+                <span class="close" onclick="closeModal('roleModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="role-selection">
+                    <div class="role-card" onclick="switchRole('admin')">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Administrator</h3>
+                        <p>Manage departments, users, and system settings</p>
+                    </div>
+                    <div class="role-card" onclick="switchRole('faculty')">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Faculty</h3>
+                        <p>Manage courses, attendance, and student records</p>
+                    </div>
+                    <div class="role-card" onclick="switchRole('student')">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Student</h3>
+                        <p>View grades, attendance, and academic information</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
